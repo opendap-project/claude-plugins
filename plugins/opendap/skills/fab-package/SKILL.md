@@ -8,12 +8,12 @@ description: Build the fab and assembly package (Gerbers, drill, pick-and-place,
 Everything runs on the local machine. There is no CI.
 
 1. Find the KiCad project (`*.kicad_pro`) the user means. If there are several, ask.
-2. Find the hardware tools: `public/tools/hardware` in the OpenDAP workspace, or `$ODAP_TOOLS_DIR/hardware`. They run ERC/DRC through the shared hooks, found as the sibling folder `hooks/` of the same `tools` checkout or `$ODAP_TOOLKIT_HOOKS_DIR`, which must be at the tag pinned in the repository's `.pre-commit-config.yaml`.
+2. Find the tools: `public/tools` in the OpenDAP workspace, or `$ODAP_TOOLS_DIR`. The fab package script is `electronics/pcb/fab-package.sh`; it runs ERC/DRC through `electronics/hooks/kicad-check.sh` of the same checkout (the engine of the shared `kicad-erc` and `kicad-drc` hooks), which must be at the tag pinned in the repository's `.pre-commit-config.yaml`.
 3. Make sure the project uses the right fab rules: a `<project>.kicad_dru` copied from `kicad-lib/design-rules/` for the target fab and process. If none is present, stop and ask which fab and process.
 4. Run:
 
    ```sh
-   <tools-hardware>/tools/fab-package.sh <project>.kicad_pro
+   <tools>/electronics/pcb/fab-package.sh <project>.kicad_pro
    ```
 
    The script runs ERC and DRC first and stops on errors. Never pass `--skip-checks` unless the user explicitly asks; a skipped package is marked `UNCHECKED`.
