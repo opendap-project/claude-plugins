@@ -5,7 +5,7 @@ description: Add or update a requirement in an OpenDAP repository (docs/requirem
 
 # Record a requirement
 
-Requirements live in `docs/requirements/` of the repository they belong to. The format and the tool are in the [requirements as data](https://github.com/opendap-project/tools/blob/main/documentation/docs/specs/requirements-data.md) spec (`odapkit req`).
+Requirements live in `docs/requirements/` of the repository they belong to. The format and the tool are in the [requirements as data](https://github.com/opendap-project/tools/blob/main/documentation/docs/specs/requirements-data.md) spec (`odw req`).
 
 - **With `requirements.toml`** (the source): edit the TOML and render the README from it; never edit `README.md` by hand.
 - **Without one:** edit the table in `docs/requirements/README.md`:
@@ -19,9 +19,9 @@ Requirements live in `docs/requirements/` of the repository they belong to. The 
 4. **Wording.** One testable statement. Use "shall" for **must** and "should" for **should**.
 5. **Status.** Confirmed when agreed; draft when the intent is agreed but the detail is still open.
 6. **Write the record.**
-   - TOML: add or edit a `[[block.requirement]]` record in the right table block, with `id`, `text`, `priority` (`must`, `should`), `status` (`confirmed`, `draft`, `withdrawn`, `moved`) and, when needed, `note` (rendered in parentheses after the status, for example the date and the requirement that replaces a withdrawn one). Prose (introduction, context, open questions) is in the `markdown` blocks. Then run `odapkit req render docs/requirements/requirements.toml`.
+   - TOML: add or edit a `[[block.requirement]]` record in the right table block, with `id`, `text`, `priority` (`must`, `should`), `status` (`confirmed`, `draft`, `withdrawn`, `moved`) and, when needed, `note` (rendered in parentheses after the status, for example the date and the requirement that replaces a withdrawn one). Prose (introduction, context, open questions) is in the `markdown` blocks. Then run `odw req render docs/requirements/requirements.toml`.
    - Table: add or edit the row; the status is capitalised (`Confirmed`, `Draft`, `Withdrawn`, `Moved`).
-7. **Check.** Run `odapkit req prefixes` and `odapkit req refs` from the workspace; fix any error they report. Where the repository has a TOML source, its pre-commit runs `odapkit req render --check`.
-8. If the `docs/requirements/` folder does not exist, create `README.md` with the heading `# <Project> requirements`, a one-line intro and the table above, link it from `docs/README.md`, and register the prefix in the workspace `id-prefixes.tsv`. To move it to a TOML source, run `odapkit req import docs/requirements/README.md --write` and add the pre-commit check.
+7. **Check.** Run `odw req prefixes` and `odw req refs` from the workspace; fix any error they report. Where the repository has a TOML source, its pre-commit runs `odw req render --check`.
+8. If the `docs/requirements/` folder does not exist, create `README.md` with the heading `# <Project> requirements`, a one-line intro and the table above, link it from `docs/README.md`, and register the prefix in the workspace `id-prefixes.tsv`. To move it to a TOML source, run `odw req import docs/requirements/README.md --write` and add the pre-commit check.
 9. Context that is not a requirement (ideas, open options, background) goes under `## Context` in the same file. It states facts and cites sources and requirement IDs; it never links research notes or plans, and never records prices, stock, quotes or commercial strategy.
 10. Write in English.
