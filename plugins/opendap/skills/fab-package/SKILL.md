@@ -14,7 +14,7 @@ Everything runs on the local machine. There is no CI.
    For a flexible or rigid-flex board (`process = "flex"` or `"rigid-flex"` in `<project>.craft.toml`, [RFC 0023](https://github.com/opendap-project/rfcs/blob/main/text/0023-flex-circuits-in-the-hardware-harness.md)), also check, before running:
    - the rules are a flex set (`design-rules/pcbway-flex/` or the fab's flex set);
    - `odw craft check <project>.kicad_pcb` passes the flex rules CRAFT-200 to CRAFT-212 (craft standard §14): role layers named, stiffeners with their thickness, bend zones named with radius and angle, coverlay settings, fab notes;
-   - `coverlay_expansion_mm` is in `<project>.craft.toml`. The prototype fab does not publish it (see "Not published" in `kicad-lib/design-rules/pcbway-flex/README.md`): if it is missing, stop and tell the user the package needs the fab's figure.
+   - `coverlay_expansion_mm` is in `<project>.craft.toml`. The prototype fab does not publish it (see "Not published" in libs' `kicad/design-rules/pcbway-flex/README.md`): if it is missing, stop and tell the user the package needs the fab's figure.
 4. Run:
 
    ```sh

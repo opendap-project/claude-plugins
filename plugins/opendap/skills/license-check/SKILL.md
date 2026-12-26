@@ -17,7 +17,7 @@ License policy:
 | Software libraries others build on: SDK, design system, schemas | `MPL-2.0` |
 | Firmware, project templates | `MIT` |
 | Documentation, specifications, manuals, renders, project assets | `CC-BY-SA-4.0` |
-| Generic shared assets others can build on (`blender-lib/shared/`) | `CC-BY-4.0` |
+| Generic shared assets others can build on (libs `blender/shared/`) | `CC-BY-4.0` |
 
 Principle: changes to anything OpenDAP publishes stay open; what others add on top is theirs to license.
 
