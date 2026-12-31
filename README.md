@@ -23,6 +23,13 @@ claude plugin marketplace add opendap-project/claude-plugins
 claude plugin install opendap@opendap
 ```
 
+## Accepted RFCs recorded here
+
+This repository has no `docs/`, so it records here the outcome of each accepted RFC that changes it.
+
+- [RFC 0003](https://github.com/opendap-project/rfcs/blob/main/text/0003-blackbird-os.md): no skill or hook names the operating system by its former name.
+- [RFC 0009](https://github.com/opendap-project/rfcs/blob/main/text/0009-odapkit.md), with the command named `odw` by its amendment: the skills run the maintainers' tools as `odw <tool>` (`odw req`, `odw dru`, `odw craft`, `odw stackup`).
+
 ## License
 
 This repository follows the [REUSE](https://reuse.software) layout: license texts live in `LICENSES/` and `REUSE.toml` maps each path to its license.
