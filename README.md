@@ -28,7 +28,9 @@ claude plugin install opendap@opendap
 This repository has no `docs/`, so it records here the outcome of each accepted RFC that changes it.
 
 - [RFC 0003](https://github.com/opendap-project/rfcs/blob/main/text/0003-blackbird-os.md): no skill or hook names the operating system by its former name.
-- [RFC 0009](https://github.com/opendap-project/rfcs/blob/main/text/0009-odapkit.md), with the command named `odw` by its amendment: the skills run the maintainers' tools as `odw <tool>` (`odw req`, `odw dru`, `odw craft`, `odw stackup`).
+- [RFC 0008](https://github.com/opendap-project/rfcs/blob/main/text/0008-repository-restructure.md): this repository is unchanged; its paths and links follow the new layout (the export skill points to the component export contract in `tools`).
+- [RFC 0009](https://github.com/opendap-project/rfcs/blob/main/text/0009-odapkit.md), with the command named `odw` by its amendment: the skills run the maintainers' tools as `odw <tool>` (`odw req`, `odw docs adr`, `odw license check`, `odw component validate`, `odw pcb fab`).
+- [RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md): this repository keeps its name and is its own root; the contributor commands are `/opendap:<domain>-<task>` (`/opendap:docs-requirement`, `/opendap:electronics-fab-package`), checked by `plugins/opendap/tests/test_skills.py`.
 
 ## License
 
