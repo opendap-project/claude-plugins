@@ -32,4 +32,4 @@ repos:
         entry: python3 -m unittest discover -s plugins/opendap/tests
         language: system
         pass_filenames: false
-        files: ^plugins/opendap/(scripts|tests)/
+        files: ^(plugins/opendap/(scripts|tests|skills)/|README\.md$)

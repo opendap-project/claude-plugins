@@ -1,6 +1,6 @@
 {
   "name": "opendap",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "OpenDAP project conventions for contributors: requirements, ADRs, REUSE licensing, component exports and fab packages",
   "author": {
     "name": "The OpenDAP Project"

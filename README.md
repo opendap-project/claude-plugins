@@ -7,14 +7,14 @@ Every OpenDAP repository enables the `opendap` plugin in its `.claude/settings.j
 ## Plugins
 
 - `opendap`: project conventions for contributors.
-  - `/opendap:requirement` records a requirement in `docs/requirements/`.
-  - `/opendap:adr` records a decision in `docs/adr/`.
-  - `/opendap:license-check` checks REUSE licensing.
-  - `/opendap:export` generates a component's `export/` folder.
-  - `/opendap:fab-package` builds a KiCad project's fab and assembly package locally.
+  - `/opendap:docs-requirement` records a requirement in `docs/requirements/` (`odw req`).
+  - `/opendap:docs-adr` records a decision in `docs/adr/` (`odw docs adr`).
+  - `/opendap:licensing-check` checks REUSE licensing against the license policy (`odw license check`).
+  - `/opendap:hardware-export` generates and validates a component's `export/` folder (`odw component validate`).
+  - `/opendap:electronics-fab-package` builds a KiCad project's fab and assembly package locally (`odw pcb fab`).
   - A `PreToolUse` hook blocks `git commit --no-verify` and commits in clones without `pre-commit install`; it says on stderr what to run instead. Its tests (`plugins/opendap/tests`, standard library only) run in pre-commit. Each test module removes every `GIT_*` variable a pre-commit hook exports before it runs git (the [toolkit rule](https://github.com/opendap-project/tools#tests-never-inherit-a-hooks-git-variables)); `odw audit` flags a test file that does not.
 
-Each skill applies a public specification or convention (the workspace `CONTRIBUTING.md`, the component export contract, REUSE) and points to it instead of copying it.
+Skills are named `<domain>-<task>`, the domain being the root or discipline the skill serves. Each one is a short procedure: it calls the tools (`odw <tool>`) that do the work and points to the specification or convention it applies (the workspace `CONTRIBUTING.md`, the component export contract, the license policy) instead of copying it. `plugins/opendap/tests/test_skills.py` checks the names, the front matter, the length and that every `/opendap:` reference in this repository names a skill that exists.
 
 ## Install manually
 
